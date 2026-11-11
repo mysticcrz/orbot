@@ -1,4 +1,4 @@
-package frc.robot.subsystems;
+package frc.robot.subsystems.MovingFloor;
 
 import static edu.wpi.first.units.Units.RotationsPerSecond;
 
@@ -9,7 +9,7 @@ import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-public class movingfloor extends SubsystemBase{
+public class MovingFloor extends SubsystemBase{
     private TalonFX motor = new TalonFX(0);
 
   
@@ -18,12 +18,16 @@ public class movingfloor extends SubsystemBase{
     public void setVelocity(AngularVelocity velocity){
         motor.setControl(velocityrequest.withVelocity(velocity)); }
     
-    public Command EnabledCommand(AngularVelocity velocity){
+    public Command setVelocityCommand(AngularVelocity velocity){
         return runOnce(() -> this.setVelocity(velocity));
 
         }
 
-        public Command disableCommand() {
-            return runOnce(() ->this.setVelocity(RotationsPerSecond.of(0)));
+        public Command enabledCommand(){
+            return setVelocityCommand(RotationsPerSecond.of(20));
+        }
+
+        public Command disabledCommand(){
+            return setVelocityCommand(RotationsPerSecond.of(0));
         }
 }

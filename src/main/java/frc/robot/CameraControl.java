@@ -5,12 +5,12 @@ import static edu.wpi.first.units.Units.Degrees;
 import edu.wpi.first.networktables.NetworkTableEntry;
 import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.subsystems.turret;
+import frc.robot.subsystems.Turret.Turret;
 
 public class CameraControl {
-    turret turret;
+    Turret turret;
     NetworkTableEntry tx;
-    public CameraControl(turret turret){
+    public CameraControl(Turret turret){
         this.turret = turret;
         tx = NetworkTableInstance.getDefault().getTable("limelight-dev").getEntry("tx");
 

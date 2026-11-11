@@ -1,4 +1,4 @@
-package frc.robot.subsystems;
+package frc.robot.subsystems.Turret;
 
 import static edu.wpi.first.units.Units.Rotations;
 
@@ -11,14 +11,14 @@ import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-public class turret extends SubsystemBase {
+public class Turret extends SubsystemBase {
     private TalonFX motor = new TalonFX(5);
     private Angle minposition = Rotations.of(-1);
     private Angle maxposition = Rotations.of(1);
 
     private PositionTorqueCurrentFOC positionrequest = new PositionTorqueCurrentFOC(0);
 
-    public turret(){
+    public Turret(TurretIO io){
 
         TalonFXConfiguration config = new TalonFXConfiguration();
         config.Slot0.kP = 2;

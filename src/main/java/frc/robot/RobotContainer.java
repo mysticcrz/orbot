@@ -12,33 +12,50 @@ import java.util.ArrayDeque;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import frc.robot.subsystems.feeder;
-import frc.robot.subsystems.flywheel;
-import frc.robot.subsystems.movingfloor;
-import frc.robot.subsystems.turret;
+
+import frc.robot.subsystems.Flywheel.Flywheel;
+import frc.robot.subsystems.Flywheel.FlywheelIOReal;
+import frc.robot.subsystems.MovingFloor.MovingFloor;
+import frc.robot.subsystems.Turret.Turret;
+import frc.robot.subsystems.Turret.TurretIOReal;
+import frc.robot.subsystems.feeder.Feeder;
+import frc.robot.subsystems.feeder.FeederIOReal;
+import frc.robot.subsystems.feeder.FeederIOSim;
+import frc.robot.subsystems.feeder.FeederConstants;
+
+import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 
 public class RobotContainer {
   public CommandXboxController controller = new CommandXboxController(0);
-  private final movingfloor movingfloor = new movingfloor();
-  private final flywheel flywheel = new flywheel();
-  private final turret turret = new turret();
-  private final feeder feeder = new feeder();
-  private final CameraControl cameraControl = new CameraControl(turret);
+    private Feeder feeder;
+    private Turret turret;
+  
+  
+    public RobotContainer() {
+      switch (Constants.mode){
+        case REAL:
+        turret = new Turret(new TurretIOReal());
+  
+         break;
+  
+         case SIM:
+        feeder = new Feeder(new FeederIOSim());
 
-  public RobotContainer() {
-    SmartDashboard.putNumber("turretrotations", 0);
-    configureBindings();
+      break;
 
-  }
+     
+
+
+      
+    }
+    
+    }
+
+  
 
   private void configureBindings() {
-    movingfloor.setDefaultCommand(movingfloor.disableCommand());
-    flywheel.setDefaultCommand(flywheel.setVelocityCommand(RotationsPerSecond.of(0)));
-    feeder.setDefaultCommand(feeder.disableCommand());
-    turret.setDefaultCommand(cameraControl.followTag());
-    controller.rightTrigger().toggleOnTrue(flywheel.setVelocityCommand(RotationsPerSecond.of(0)));
   }
 
   public Command getAutonomousCommand() {
