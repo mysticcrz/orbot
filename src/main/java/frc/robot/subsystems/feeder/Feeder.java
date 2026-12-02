@@ -34,8 +34,8 @@ public class Feeder extends SubsystemBase{
         io.setVelocity(velocity);
     }
 
-    public Command setVelcityCommand(){
-        return runOnce(()-> setVelocity(null));
+    public Command setVelocityCommand(AngularVelocity velocity){
+        return runOnce(()-> setVelocity(velocity));
     
     }
     public Command enableCommand(){

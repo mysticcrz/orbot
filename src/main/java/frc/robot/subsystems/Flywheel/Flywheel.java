@@ -13,6 +13,8 @@ import frc.robot.subsystems.feeder.FeederIO;
 public class Flywheel extends SubsystemBase{
 
     private FlywheelIO io;
+    public Flywheel(FlywheelIO io){
+        this.io=io;}
 
     @Override
 

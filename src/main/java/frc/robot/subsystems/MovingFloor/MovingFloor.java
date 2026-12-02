@@ -10,6 +10,11 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class MovingFloor extends SubsystemBase{
+    private MovingFloorIO io;
+    public MovingFloor (MovingFloorIO io){
+        this.io= io;
+    }
+
     private TalonFX motor = new TalonFX(0);
 
   
