@@ -16,6 +16,8 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.subsystems.Flywheel.Flywheel;
 import frc.robot.subsystems.Flywheel.FlywheelIOReal;
 import frc.robot.subsystems.MovingFloor.MovingFloor;
+import frc.robot.subsystems.MovingFloor.MovingFloorIO;
+import frc.robot.subsystems.MovingFloor.MovingFloorIOReal;
 import frc.robot.subsystems.Turret.Turret;
 import frc.robot.subsystems.Turret.TurretIOReal;
 import frc.robot.subsystems.feeder.Feeder;
@@ -29,14 +31,22 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class RobotContainer {
   public CommandXboxController controller = new CommandXboxController(0);
+
     private Feeder feeder;
     private Turret turret;
+    private MovingFloor movingFloor;
+    private Flywheel flywheel;
+    private ShootingController shootingController;
   
   
     public RobotContainer() {
       switch (Constants.mode){
         case REAL:
+        movingFloor = new MovingFloor(new MovingFloorIOReal());
+        flywheel = new Flywheel(new FlywheelIOReal());
+        feeder = new Feeder(new FeederIOReal());
         turret = new Turret(new TurretIOReal());
+        shootingController = new ShootingController(feeder, flywheel, movingFloor, turret);
   
          break;
   
@@ -45,17 +55,31 @@ public class RobotContainer {
 
       break;
 
-     
-
+   
 
       
     }
-    
+    configureDefault();
+     configureBindings();
+
     }
 
   
 
   private void configureBindings() {
+
+
+    controller.rightTrigger().whileTrue(shootingController.Shoot());
+    
+  
+    
+  }
+
+  private void configureDefault(){
+    movingFloor.setDefaultCommand(movingFloor.disabledCommand());
+    feeder.setDefaultCommand(feeder.disableCommand());
+    flywheel.setDefaultCommand(flywheel.disabledCommand());
+  
   }
 
   public Command getAutonomousCommand() {

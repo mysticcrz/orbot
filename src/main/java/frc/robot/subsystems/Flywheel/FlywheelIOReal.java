@@ -10,7 +10,7 @@ import edu.wpi.first.units.measure.Current;
 
 public class FlywheelIOReal implements FlywheelIO{
 
-    private TalonFX motor = new TalonFX(FlywheelConstants.FLYWHEEL_MOTOR_ID);
+    protected TalonFX motor = new TalonFX(FlywheelConstants.FLYWHEEL_MOTOR_ID);
     private VelocityTorqueCurrentFOC req = new VelocityTorqueCurrentFOC(0);
 
      StatusSignal<AngularVelocity> velocity = motor.getVelocity();

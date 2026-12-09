@@ -2,6 +2,8 @@ package frc.robot.subsystems.Flywheel;
 
 import static edu.wpi.first.units.Units.RotationsPerSecond;
 
+import org.littletonrobotics.junction.Logger;
+
 import com.ctre.phoenix6.controls.VelocityTorqueCurrentFOC;
 import com.ctre.phoenix6.hardware.TalonFX;
 
@@ -13,21 +15,22 @@ import frc.robot.subsystems.feeder.FeederIO;
 public class Flywheel extends SubsystemBase{
 
     private FlywheelIO io;
-
-    @Override
-
-    
-    
-    public void periodic(){
-        io.updateInputs(null);
+    private flywheelIOInputsAutoLogged inputs = new flywheelIOInputsAutoLogged();
+    public Flywheel(FlywheelIO io){
+        this.io = io;
     }
 
-    private TalonFX motor1 = new TalonFX(0);
 
-    private VelocityTorqueCurrentFOC velocityrequest = new VelocityTorqueCurrentFOC(0);
+
+    @Override
+    public void periodic(){
+        io.updateInputs(inputs);
+        Logger.processInputs("Flywheel", inputs);
+    }
+
     
     public void setVelocity(AngularVelocity velocity){
-        motor1.setControl(velocityrequest.withVelocity(velocity)); 
+       io.setVelocity(velocity); 
 
     }
 
@@ -36,7 +39,7 @@ public class Flywheel extends SubsystemBase{
         return runOnce(() -> this.setVelocity(velocity)); }
 
         public Command enabledCommand(){
-            return runOnce(() ->  setVelocityCommand(RotationsPerSecond.of(20)));
+            return runOnce(() ->  setVelocityCommand(RotationsPerSecond.of(FlywheelConstants.ENABLED_VELOCITY)));
         }
 
         public Command disabledCommand(){

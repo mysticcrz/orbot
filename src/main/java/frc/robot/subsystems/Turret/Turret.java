@@ -2,35 +2,45 @@ package frc.robot.subsystems.Turret;
 
 import static edu.wpi.first.units.Units.Rotations;
 
+import org.littletonrobotics.junction.Logger;
 import java.util.function.Supplier;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.PositionTorqueCurrentFOC;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.hardware.core.CoreTalonFX;
+import com.ctre.phoenix6.signals.MotorAlignmentValue;
+
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Turret extends SubsystemBase {
-    private TalonFX motor = new TalonFX(5);
-    private Angle minposition = Rotations.of(-1);
-    private Angle maxposition = Rotations.of(1);
-
-    private PositionTorqueCurrentFOC positionrequest = new PositionTorqueCurrentFOC(0);
-
+    
+   private TurretIO io;
+    private TurretIOInputsAutoLogged inputs = new TurretIOInputsAutoLogged();
     public Turret(TurretIO io){
-
-        TalonFXConfiguration config = new TalonFXConfiguration();
-        config.Slot0.kP = 2;
-        config.Slot0.kD = 0.3;
-        motor.getConfigurator().apply(config);
+    this.io = io;
     }
+       
+   private Angle minposition = Rotations.of(-1);
+
+
+
+    @Override
+    public void periodic(){
+        io.updateInputs(inputs);
+        Logger.processInputs("Turret", inputs);
+    }
+
+
+    
 
     public void setPosition(Angle angle){
         while(angle.lt(minposition)){
             angle = angle.plus(Rotations.of(1));
         }
-        motor.setControl(positionrequest.withPosition(angle.times(312.5))); 
+        io.setPosition(angle); 
     
     }
 
@@ -45,6 +55,6 @@ public class Turret extends SubsystemBase {
     }
  
     public Angle getPosition(){
-        return motor.getPosition().getValue().div(312.5);
+        return inputs.position;
     }
 }

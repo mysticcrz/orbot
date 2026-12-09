@@ -9,25 +9,25 @@ import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Current;
 
 public class MovingFloorIOReal implements MovingFloorIO{
-    private TalonFX motor = new TalonFX(MovingFloorConstants.MOVINGFLOOR_MOTOR_ID);
+    protected TalonFX motor1 = new TalonFX(MovingFloorConstants.MOVINGFLOOR_MOTOR_ID);
     private VelocityTorqueCurrentFOC req = new VelocityTorqueCurrentFOC(0);
 
-    StatusSignal<AngularVelocity> velocity = motor.getVelocity();
-    StatusSignal<Current> statorCurrent =  motor.getStatorCurrent();
-    StatusSignal<Current> supplyCurrent = motor.getSupplyCurrent();
+    StatusSignal<AngularVelocity> velocity = motor1.getVelocity();
+    StatusSignal<Current> statorCurrent =  motor1.getStatorCurrent();
+    StatusSignal<Current> supplyCurrent = motor1.getSupplyCurrent();
 
     public MovingFloorIOReal(){
         TalonFXConfiguration config = new TalonFXConfiguration();
         config.Slot0.kP = 2;
         config.CurrentLimits.SupplyCurrentLimit = 50;
         config.CurrentLimits.StatorCurrentLimit = 50;
-        motor.getConfigurator().apply(config);
+        motor1.getConfigurator().apply(config);
 
     }
 
     @Override
     public void setVelocity(AngularVelocity velocity){
-        motor.setControl(req.withVelocity(velocity));
+        motor1.setControl(req.withVelocity(velocity));
     }
     
     @Override
